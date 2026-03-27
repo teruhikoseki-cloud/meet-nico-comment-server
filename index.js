@@ -43,9 +43,9 @@ wss.on("connection", (ws) => {
         timestamp: Date.now(),
       });
 
-      // 同じルームの全員にブロードキャスト（送信者含む）
+      // 送信者を除いた全員にブロードキャスト（送信者はローカルで描画済み）
       for (const client of rooms.get(currentRoom)) {
-        if (client.readyState === 1) {
+        if (client !== ws && client.readyState === 1) {
           client.send(payload);
         }
       }
