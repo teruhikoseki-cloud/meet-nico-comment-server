@@ -36,6 +36,7 @@ wss.on("connection", (ws) => {
 
       const payload = JSON.stringify({
         type: "comment",
+        id: msg.id || (Math.random().toString(36).slice(2) + Date.now()),
         text: msg.text,
         color: msg.color || "#ffffff",
         size: msg.size || "medium",
